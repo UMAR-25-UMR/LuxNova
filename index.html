@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LuxNova — Dark Luxury Purple Startup</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Vanilla-tilt -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js" defer></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#07050a;
+      --panel:#0f0b12;
+      --accent-1:#9b5cff;      /* main neon purple */
+      --accent-2:#6f3bd9;      /* darker purple */
+      --muted:#bdb2c7;
+      --glass: rgba(255,255,255,0.04);
+    }
+
+    /* Base */
+    html,body { height:100%; }
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,var(--bg), #050205 60%);
+      color: #ffffff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(15,9,20,0.55), rgba(4,2,6,0.55));
+      border-bottom: 1px solid rgba(155,92,255,0.06);
+    }
+    .navbar-brand { font-weight:700; color:var(--accent-1) !important; letter-spacing:0.4px; }
+    .nav-link { color:var(--muted) !important; transition: color .18s, transform .18s; }
+    .nav-link:hover { color: #fff !important; transform: translateY(-2px); text-shadow: 0 0 12px rgba(155,92,255,0.12); }
+
+    /* HERO */
+    .hero {
+      position:relative;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:6rem 1rem 5rem;
+      overflow:hidden;
+    }
+    /* video fills hero */
+    .hero video {
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      z-index:0;
+      filter: brightness(36%) saturate(.95) contrast(.9);
+      transform: scale(1.04);
+    }
+    /* dark purple gradient overlay for luxury finish */
+    .hero::before {
+      content:"";
+      position:absolute; inset:0;
+      z-index:1;
+      background: linear-gradient(180deg, rgba(15,6,28,0.45), rgba(6,3,12,0.65));
+      mix-blend-mode:overlay;
+    }
+    .hero-inner {
+      position:relative;
+      z-index:2;
+      max-width:1100px;
+      width:100%;
+      padding:2rem;
+    }
+
+    .eyebrow { color: var(--accent-2); font-weight:600; letter-spacing:0.6px; margin-bottom:.6rem; display:inline-block; background:linear-gradient(90deg, rgba(155,92,255,0.12), transparent); padding:6px 10px; border-radius:999px; }
+
+    .display-title {
+      font-size: clamp(1.8rem, 4.4vw, 3.6rem);
+      font-weight:700;
+      line-height:1.02;
+      margin-bottom:1rem;
+      text-shadow: 0 8px 30px rgba(107,55,217,0.12);
+      background: linear-gradient(90deg, #fff, rgba(255,255,255,0.85));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .sublead {
+      color:var(--muted);
+      margin-bottom:1.5rem;
+      font-size:1.05rem;
+      max-width:780px;
+      margin-left:auto;margin-right:auto;
+    }
+
+    /* Typewriter highlight */
+    .typewriter {
+      display:inline-block;
+      color:var(--accent-1);
+      font-weight:700;
+      position:relative;
+      padding-left:.25rem;
+    }
+    .typewriter::after {
+      content:"";
+      display:inline-block;
+      width:2px; height:1.1em;
+      background:var(--accent-1);
+      margin-left:.35rem;
+      animation: blink 1s infinite;
+      vertical-align:middle;
+    }
+    @keyframes blink { 0%,50%{opacity:1}51%,100%{opacity:0} }
+
+    /* CTA buttons */
+    .btn-primary-custom {
+      background: linear-gradient(90deg,var(--accent-1), var(--accent-2));
+      border: none;
+      box-shadow: 0 8px 30px rgba(107,55,217,0.18), 0 0 18px rgba(155,92,255,0.06) inset;
+      color:#fff;
+      padding: .72rem 1.2rem;
+      font-weight:600;
+      border-radius:12px;
+      transition: transform .18s, box-shadow .18s;
+    }
+    .btn-primary-custom:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(155,92,255,0.24);
+    }
+
+    .secondary-ghost {
+      background:transparent;
+      border:1px solid rgba(155,92,255,0.14);
+      color:var(--muted);
+      padding:.6rem .9rem;
+      border-radius:10px;
+      transition: all .18s;
+    }
+    .secondary-ghost:hover{
+      color:#fff; border-color:var(--accent-1); transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(107,55,217,0.12);
+    }
+
+    /* Floating shapes behind content */
+    .float-shapes { position:absolute; inset:0; z-index:0; pointer-events:none; }
+    .shape {
+      position:absolute;
+      filter: blur(20px) saturate(1.2);
+      opacity:0.55;
+      transform: translate3d(0,0,0);
+      mix-blend-mode: screen;
+      animation: floaty 12s ease-in-out infinite;
+    }
+    .shape.s1 { width:420px; height:420px; right:-80px; top:-60px; background: radial-gradient(circle at 30% 30%, rgba(155,92,255,0.28), rgba(111,59,217,0.12)); animation-duration:14s; }
+    .shape.s2 { width:300px; height:300px; left:-40px; bottom:-40px; background: radial-gradient(circle at 70% 70%, rgba(111,59,217,0.22), rgba(155,92,255,0.08)); animation-duration:10s; }
+    @keyframes floaty {
+      0%{ transform: translateY(0) rotate(0deg) }
+      50%{ transform: translateY(-18px) rotate(6deg) }
+      100%{ transform: translateY(0) rotate(0deg) }
+    }
+
+    /* SERVICES */
+    .services { padding: 4.25rem 1rem; position:relative; z-index:1; }
+    .card.service-card {
+      background: linear-gradient(180deg, rgba(20,12,26,0.65), rgba(12,8,18,0.6));
+      border: 1px solid rgba(155,92,255,0.06);
+      border-radius:16px;
+      padding:0;
+      overflow:hidden;
+      transition: transform .35s ease, box-shadow .35s ease;
+      will-change: transform;
+    }
+    .card.service-card .card-img-top {
+      object-fit:cover;
+      height:200px;
+      width:100%;
+      display:block;
+      transition: transform .45s ease;
+    }
+    .card.service-card .card-body { padding:1.4rem; }
+    .card.service-card h5 { color:#fff; font-weight:600; }
+    .card.service-card p { color:var(--muted); margin-bottom:1rem; }
+
+    /* Tilt + hover glows */
+    .service-card:hover {
+      transform: translateY(-14px) scale(1.01);
+      box-shadow: 0 30px 60px rgba(107,55,217,0.14);
+      border-color: rgba(155,92,255,0.18);
+    }
+    .service-card:hover .card-img-top { transform: scale(1.06) rotate(.4deg); }
+
+    .card-cta {
+      display:inline-flex; gap:.5rem; align-items:center;
+      padding:.55rem .8rem; border-radius:10px;
+      background: linear-gradient(90deg, rgba(155,92,255,0.12), rgba(111,59,217,0.06));
+      color:var(--accent-1); border: none; font-weight:600;
+    }
+    .card-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(155,92,255,0.1); }
+
+    /* ABOUT */
+    .about { padding:3.5rem 1rem; background: linear-gradient(180deg, rgba(8,6,12,0.3), transparent); border-top: 1px solid rgba(255,255,255,0.02); }
+
+    .highlight-box {
+      background: linear-gradient(180deg, rgba(155,92,255,0.04), rgba(111,59,217,0.02));
+      border-left: 4px solid rgba(155,92,255,0.18);
+      padding:1rem 1.15rem; border-radius:10px;
+      color:var(--muted);
+    }
+
+    /* CONTACT */
+    .contact {
+      padding:3.5rem 1rem 5rem;
+      position:relative;
+      z-index:1;
+    }
+    .form-control.glow {
+      background: rgba(255,255,255,0.02);
+      border:1px solid rgba(155,92,255,0.06);
+      color:#fff;
+      padding: .85rem;
+      border-radius:10px;
+      transition: box-shadow .14s, border-color .14s, transform .12s;
+    }
+    .form-control.glow:focus {
+      outline:none;
+      box-shadow: 0 10px 30px rgba(155,92,255,0.12);
+      border-color: var(--accent-1);
+      transform: translateY(-2px);
+    }
+    .form-label { color: var(--muted); font-size:.94rem; }
+
+    /* PARALLAX layers (subtle) */
+    .parallax {
+      transform: translateZ(0);
+      will-change: transform;
+    }
+
+    /* FOOTER */
+    footer.footer {
+      padding:2rem 1rem;
+      text-align:center;
+      color:var(--muted);
+      border-top:1px solid rgba(255,255,255,0.02);
+      background: linear-gradient(180deg, rgba(0,0,0,0.02), transparent);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width:767px){
+      .hero { padding-top:5.5rem; min-height:72vh; }
+      .eyebrow { display:block; margin:0 auto 10px; }
+      .display-title { font-size:1.8rem; }
+      .card.service-card .card-img-top { height:160px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">LuxNova</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="hero" class="hero">
+    <!-- video background (use any royalty-free MP4 or replace src) -->
+    <video autoplay muted loop playsinline id="heroVideo">
+      <source src="215500.mp4" type="video/mp4">
+      <!-- fallback poster -->
+      Your browser does not support the video tag.
+    </video>
+
+    <!-- floating shapes -->
+    <div class="float-shapes parallax" data-speed="0.25" aria-hidden="true">
+      <div class="shape s1"></div>
+      <div class="shape s2"></div>
+    </div>
+
+    <div class="hero-inner container text-center" data-aos="fade-up" data-aos-duration="900">
+      <span class="eyebrow">Digital Craftsmanship</span>
+      <h1 class="display-title mt-3">Design • Build • Elevate</h1>
+      <p class="sublead">
+        We craft elegant, high-performance digital products for startups who want to stand out.
+        <span class="typewriter" id="typewriter"></span>
+      </p>
+
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="#services" class="btn btn-primary-custom">Explore Services</a>
+        <a href="#contact" class="secondary-ghost">Get in Touch</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="services" class="services container">
+    <div class="text-center mb-4" data-aos="fade-down" data-aos-duration="700">
+      <h2 class="fw-bold">Our Services</h2>
+      <p class="text-muted">Tailored solutions — from concept to production.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Card 1 -->
+      <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-duration="700" data-aos-delay="60">
+        <div class="card service-card" data-tilt data-tilt-max="12" data-tilt-glare="true" data-tilt-scale="1.02">
+          <img src="https://img.freepik.com/premium-photo/web-development-coding-programming-internet-technology-business-concept_628331-249.jpg?semt=ais_hybrid&w=740&q=80" class="card-img-top" alt="Web Development">
+          <div class="card-body">
+            <h5>Web Development</h5>
+            <p>Responsive, performance-first web apps using modern stacks and progressive best practices.</p>
+            <a class="card-cta" href="#contact">Start a Project</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-duration="700" data-aos-delay="120">
+        <div class="card service-card" data-tilt data-tilt-max="12" data-tilt-glare="true" data-tilt-scale="1.02">
+          <img src="https://img.freepik.com/free-vector/app-development-banner_33099-1720.jpg" class="card-img-top" alt="Mobile Apps">
+          <div class="card-body">
+            <h5>Mobile Apps</h5>
+            <p>Native and cross-platform applications focused on delightful UX and maintainable architecture.</p>
+            <a class="card-cta" href="#contact">Discuss App</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-duration="700" data-aos-delay="200">
+        <div class="card service-card" data-tilt data-tilt-max="12" data-tilt-glare="true" data-tilt-scale="1.02">
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/556743187990661.Y3JvcCwzMDY4LDI0MDAsNjgsMA.png" class="card-img-top" alt="Branding & UI/UX">
+          <div class="card-body">
+            <h5>Branding & UI/UX</h5>
+            <p>Premium visual identity, product design and user research that elevates perception and retention.</p>
+            <a class="card-cta" href="#contact">Get a Proposal</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about container" data-aos="fade-up" data-aos-duration="700">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-6">
+        <h3 class="fw-bold">About LuxNova</h3>
+        <p>
+          LuxNova is a boutique product studio combining code craftsmanship and aesthetic direction.
+          We focus on clarity, performance, and design systems to help early-stage companies build
+          credible and lasting digital products.
+        </p>
+
+        <div class="highlight-box mt-3">
+          <strong>Why founders choose us:</strong>
+          <ul class="mb-0 mt-2" style="color:var(--muted); margin-left:1rem;">
+            <li>Clear roadmaps, tight milestones, measurable outcomes.</li>
+            <li>Design systems that scale — not rework.</li>
+            <li>Optimized for speed and maintainability.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left" data-aos-duration="700">
+        <!-- subtle mockup card -->
+        <div class="card service-card p-3">
+          <div style="display:flex; gap:1rem; align-items:center;">
+            <div style="flex:1;">
+              <img alt="mockup" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=5f6b7f3aa7af9c6b3d0c2b2b3a4f5a6e" style="width:100%; border-radius:10px; height:190px; object-fit:cover;">
+            </div>
+          </div>
+          <div class="card-body">
+            <h5>Our process</h5>
+            <p>Discovery → Prototype → Build → Iterate. We ship value fast, then improve based on real user data.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact container" data-aos="zoom-in" data-aos-duration="700">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card service-card p-3">
+          <div class="card-body">
+            <h4 class="fw-bold" style="color: #fff;">Contact Us</h4>
+            <p>Tell us about your project. We reply within 48 hours.</p>
+
+            <form id="contactForm" class="row g-3" novalidate>
+              <div class="col-md-6">
+                <label for="name" class="form-label">Name</label>
+                <input id="name" class="form-control glow" type="text" required placeholder="Your full name">
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email</label>
+                <input id="email" class="form-control glow" type="email" required placeholder="you@company.com">
+                <div class="invalid-feedback">Enter a valid email.</div>
+              </div>
+
+              <div class="col-12">
+                <label for="message" class="form-label">Project Brief</label>
+                <textarea id="message" class="form-control glow" rows="5" required placeholder="A short description of your project..."></textarea>
+                <div class="invalid-feedback">Tell us a bit about your project.</div>
+              </div>
+
+              <div class="col-12 d-flex justify-content-between align-items-center">
+                <div class="form-text text-muted">We respect your privacy — no spam.</div>
+                <button type="submit" class="btn btn-primary-custom">Send Message</button>
+              </div>
+            </form>
+
+            <div id="contactAlert" class="alert alert-success mt-3 d-none" role="alert">
+              Thanks — we received your message. We'll reply shortly.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="d-flex justify-content-center align-items-center gap-3 flex-column flex-md-row">
+        <div><strong style="color:var(--accent-1);">LuxNova</strong> &middot; <span id="year"></span></div>
+        <div style="color:var(--muted)">Made with precision — dark luxury theme</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    
+    document.addEventListener('DOMContentLoaded', function(){
+      AOS.init({ once:true, offset:120 });
+
+    
+      const tiltEls = document.querySelectorAll('[data-tilt]');
+      if (tiltEls.length && typeof VanillaTilt !== 'undefined') {
+        VanillaTilt.init(tiltEls, {
+          glare: true,
+          "max-glare": 0.18,
+          scale: 1.02,
+          speed: 500,
+          max: 12
+        });
+      }
+
+    
+      const typeEl = document.getElementById('typewriter');
+      const phrases = [
+        "Luxury product design.",
+        "Pixel-perfect UI systems.",
+        "Speed-first engineering.",
+        "Design-led growth."
+      ];
+      let tIdx = 0, ch = 0, forward=true;
+      function typeLoop(){
+        const current = phrases[tIdx];
+        if (forward) {
+          ch++;
+          typeEl.textContent = current.slice(0,ch);
+          if (ch === current.length) {
+            forward = false;
+            setTimeout(typeLoop, 1300);
+          } else setTimeout(typeLoop, 70);
+        } else {
+          ch--;
+          typeEl.textContent = current.slice(0,ch);
+          if (ch === 0) {
+            forward = true;
+            tIdx = (tIdx + 1) % phrases.length;
+            setTimeout(typeLoop, 300);
+          } else setTimeout(typeLoop, 30);
+        }
+      }
+      typeLoop();
+
+    
+      const parallaxContainers = document.querySelectorAll('.parallax');
+      window.addEventListener('scroll', function(){
+        const scrolled = window.scrollY;
+        parallaxContainers.forEach(function(el){
+          const speed = parseFloat(el.getAttribute('data-speed') || 0.2);
+          el.style.transform = 'translateY(' + (scrolled * speed) + 'px)';
+        });
+      });
+
+      const form = document.getElementById('contactForm');
+      const alertBox = document.getElementById('contactAlert');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        // simple validation
+        const name = document.getElementById('name');
+        const email = document.getElementById('email');
+        const message = document.getElementById('message');
+        let ok = true;
+        [name,email,message].forEach(function(input){
+          if (!input.value.trim()){
+            input.classList.add('is-invalid');
+            ok = false;
+          } else {
+            input.classList.remove('is-invalid');
+          }
+        });
+        // email pattern
+        if (email.value && !/^\S+@\S+\.\S+$/.test(email.value)){
+          email.classList.add('is-invalid');
+          ok = false;
+        }
+
+        if (!ok) return;
+
+        // show success and reset (simulate network call)
+        alertBox.classList.remove('d-none');
+        form.reset();
+        setTimeout(()=>{ alertBox.classList.add('d-none'); }, 5000);
+      });
+
+      
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      
+      const vid = document.getElementById('heroVideo');
+      vid.addEventListener('error', function(){
+        // use a dark poster image if video fails
+        vid.outerHTML = '<div style="background:url(https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b4f2e4b2b2f1c3b3a2d2c2b) center/cover; min-height:90vh;"></div>';
+      });
+    });
+  </script>
+</body>
+</html>
